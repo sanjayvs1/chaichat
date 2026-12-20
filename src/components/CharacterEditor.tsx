@@ -204,7 +204,7 @@ export function CharacterEditor({ character, onSave, onCancel }: CharacterEditor
 
       <div className="flex min-h-0 flex-col">
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-6">
-          <h2 className="pr-8 font-display text-2xl font-medium tracking-tight">
+          <h2 className="pr-8 text-xl font-semibold tracking-tight">
             {character ? `Editing ${character.name}` : 'A new character'}
           </h2>
 
@@ -229,7 +229,7 @@ export function CharacterEditor({ character, onSave, onCancel }: CharacterEditor
                       aria-pressed={form.avatar === emoji}
                       onClick={() => set('avatar', form.avatar === emoji ? '' : emoji)}
                       className={cn(
-                        'h-9 rounded-lg text-lg transition-all hover:scale-110 hover:bg-accent',
+                        'h-9 rounded-lg text-lg transition-all hover:bg-accent',
                         form.avatar === emoji && 'bg-primary/15 ring-2 ring-primary'
                       )}
                     >

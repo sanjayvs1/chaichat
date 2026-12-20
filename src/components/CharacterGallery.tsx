@@ -90,7 +90,7 @@ export function CharacterGallery({
       <div className="mx-auto w-full max-w-6xl flex-shrink-0 px-6 pt-8 pb-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-4xl font-medium tracking-tight">Characters</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Characters</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {characters.length} on your shelf. Drop a character card anywhere to add it.
             </p>
@@ -171,7 +171,7 @@ export function CharacterGallery({
           {shown.map((character, index) => (
             <article
               key={character.id}
-              className="rise group relative aspect-[3/4] overflow-hidden rounded-2xl bg-muted shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="rise group relative aspect-[3/4] overflow-hidden rounded-lg border bg-muted transition-colors hover:border-foreground/30"
               style={{ animationDelay: `${Math.min(index, 12) * 25}ms` }}
             >
               <button
@@ -183,12 +183,12 @@ export function CharacterGallery({
                 <CharacterAvatar
                   avatar={character.avatar}
                   name={character.name}
-                  className="h-full w-full rounded-none text-6xl transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full rounded-none text-6xl"
                 />
                 <span className="portrait-fade absolute inset-0" />
                 <span className="absolute inset-x-0 bottom-0 p-3 text-white">
-                  <span className="block truncate font-display text-xl leading-tight">{character.name}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-white/75">
+                  <span className="block truncate text-base font-semibold leading-tight">{character.name}</span>
+                  <span className="mt-0.5 line-clamp-2 text-xs leading-snug break-words text-white/75">
                     {character.tagline || applyMacros(character.description, { charName: character.name, userName: 'you' })}
                   </span>
                 </span>
@@ -279,7 +279,7 @@ function CharacterDetail({
 
   return (
     <div
-      className="grid max-h-[88vh] min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)]"
+      className="grid max-h-[88vh] min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] grid-rows-[minmax(0,88vh)]"
       style={{ '--char-hue': nameHue(character.name) } as React.CSSProperties}
     >
       <CharacterAvatar avatar={character.avatar} name={character.name} className="h-full min-h-96 w-full rounded-none text-7xl" />
@@ -287,7 +287,7 @@ function CharacterDetail({
       <div className="flex min-h-0 flex-col">
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-6 pr-10">
           <div>
-            <DialogTitle className="font-display text-3xl font-medium tracking-tight">{character.name}</DialogTitle>
+            <DialogTitle className="text-2xl font-semibold tracking-tight">{character.name}</DialogTitle>
             <DialogDescription className="mt-1 text-sm text-muted-foreground">
               {character.tagline || (character.creator ? `by ${character.creator}` : 'A character on your shelf')}
             </DialogDescription>

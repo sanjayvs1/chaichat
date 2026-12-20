@@ -94,7 +94,7 @@ export const ChatInput = memo(function ChatInput({
 
   return (
     <div
-      className="flex items-end gap-1.5 rounded-2xl border bg-card/90 p-2 shadow-[0_8px_30px_-16px_oklch(0_0_0/0.5)] backdrop-blur transition-[border-color,box-shadow] focus-within:border-primary/50 focus-within:shadow-[0_8px_30px_-14px_var(--primary)]"
+      className="flex items-end gap-1.5 rounded-xl border bg-card p-2 shadow-sm transition-colors focus-within:border-foreground/30"
       role="group"
       aria-label="Message input"
     >

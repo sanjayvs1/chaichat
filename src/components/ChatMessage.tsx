@@ -354,7 +354,7 @@ export const ChatMessage = memo(function ChatMessage({
               <CornerDownRight className="h-3 w-3" /> to {targetCharacter.name}
             </div>
           )}
-          <div className="rounded-2xl rounded-br-md bg-accent/70 px-4 py-2.5">
+          <div className="rounded-xl bg-muted px-4 py-2.5">
             {isEditing ? editor : <div className="prose-chat" data-user="true">{body}</div>}
           </div>
         </div>
@@ -378,7 +378,7 @@ export const ChatMessage = memo(function ChatMessage({
       <div className="relative min-w-0 flex-1">
         {toolbar}
         <div className="mb-0.5 flex items-baseline gap-2">
-          <span className="font-display text-[1.0625rem] font-medium" style={{ color: 'var(--tint)' }}>{sender}</span>
+          <span className="text-sm font-semibold">{sender}</span>
           {!isStreaming && <span className="text-[11px] text-muted-foreground">{time}</span>}
         </div>
 

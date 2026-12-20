@@ -38,69 +38,80 @@
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-tint: var(--tint);
-  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-display: 'Inter', system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Hue of the accent, set through data-accent on <html> */
-  --accent-hue: 68;
+  --radius: 0.5rem;
   /* Hue of whoever the chat is with, set on the app shell */
-  --char-hue: var(--accent-hue);
+  --char-hue: 250;
 
-  --background: oklch(0.978 0.008 85);
-  --foreground: oklch(0.24 0.018 60);
-  --card: oklch(0.992 0.005 85);
-  --card-foreground: oklch(0.24 0.018 60);
-  --popover: oklch(0.992 0.005 85);
-  --popover-foreground: oklch(0.24 0.018 60);
-  --primary: oklch(0.56 0.13 var(--accent-hue));
-  --primary-foreground: oklch(0.985 0.01 85);
-  --secondary: oklch(0.945 0.012 85);
-  --secondary-foreground: oklch(0.3 0.02 60);
-  --muted: oklch(0.945 0.012 85);
-  --muted-foreground: oklch(0.5 0.022 65);
-  --accent: oklch(0.93 0.016 80);
-  --accent-foreground: oklch(0.27 0.02 60);
-  --destructive: oklch(0.56 0.2 27);
-  --border: oklch(0.9 0.012 80);
-  --input: oklch(0.9 0.012 80);
-  --ring: oklch(0.56 0.13 var(--accent-hue));
-  --sidebar: oklch(0.955 0.011 85);
-  /* Speech and actions in roleplay text */
-  --tint: oklch(0.5 0.14 var(--char-hue));
-  --action: oklch(0.5 0.02 65);
-  --glow: oklch(0.8 0.1 var(--char-hue) / 0.28);
+  /* Neutral, monotone palette */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0 0);
+  /* Speech and actions in roleplay text, a quiet hint of the character's color */
+  --tint: oklch(0.42 0.06 var(--char-hue));
+  --action: oklch(0.5 0 0);
+  --glow: oklch(0.8 0.06 var(--char-hue) / 0.22);
 }
 
 .dark {
-  --background: oklch(0.175 0.01 60);
-  --foreground: oklch(0.925 0.012 80);
-  --card: oklch(0.215 0.012 60);
-  --card-foreground: oklch(0.925 0.012 80);
-  --popover: oklch(0.225 0.012 60);
-  --popover-foreground: oklch(0.925 0.012 80);
-  --primary: oklch(0.79 0.125 var(--accent-hue));
-  --primary-foreground: oklch(0.2 0.02 60);
-  --secondary: oklch(0.255 0.012 60);
-  --secondary-foreground: oklch(0.925 0.012 80);
-  --muted: oklch(0.25 0.012 60);
-  --muted-foreground: oklch(0.69 0.018 75);
-  --accent: oklch(0.275 0.014 60);
-  --accent-foreground: oklch(0.94 0.012 80);
-  --destructive: oklch(0.68 0.18 25);
-  --border: oklch(1 0.01 80 / 9%);
-  --input: oklch(1 0.01 80 / 13%);
-  --ring: oklch(0.79 0.125 var(--accent-hue));
-  --sidebar: oklch(0.15 0.009 60);
-  --tint: oklch(0.82 0.1 var(--char-hue));
-  --action: oklch(0.7 0.018 75);
-  --glow: oklch(0.55 0.12 var(--char-hue) / 0.2);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.175 0 0);
+  --tint: oklch(0.84 0.05 var(--char-hue));
+  --action: oklch(0.7 0 0);
+  --glow: oklch(0.55 0.08 var(--char-hue) / 0.16);
 }
 
+/* Optional colored accents; the default 'mono' keeps the neutral primary */
+[data-accent='chai'] { --accent-hue: 68; }
 [data-accent='rose'] { --accent-hue: 12; }
 [data-accent='jade'] { --accent-hue: 165; }
 [data-accent='iris'] { --accent-hue: 285; }
+[data-accent='chai'], [data-accent='rose'], [data-accent='jade'], [data-accent='iris'] {
+  --primary: oklch(0.52 0.12 var(--accent-hue));
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.52 0.12 var(--accent-hue));
+}
+.dark[data-accent='chai'], .dark[data-accent='rose'], .dark[data-accent='jade'], .dark[data-accent='iris'] {
+  --primary: oklch(0.78 0.11 var(--accent-hue));
+  --primary-foreground: oklch(0.2 0 0);
+  --ring: oklch(0.78 0.11 var(--accent-hue));
+}
 
 @layer base {
   * {
@@ -225,11 +236,11 @@
   35% { opacity: 1; transform: translateY(-3px); }
 }
 
-/* Message text. Serif by default, it's most of what's on screen and it reads like a book */
+/* Message text. Sans by default; the serif 'Book' option reads like a novel */
 .prose-chat {
   font-family: var(--chat-font, inherit);
-  font-size: var(--chat-size, 1.0625rem);
-  line-height: 1.62;
+  font-size: var(--chat-size, 0.9688rem);
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 

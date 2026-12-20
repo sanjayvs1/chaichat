@@ -175,7 +175,7 @@ export interface VectorSettings extends VectorSource {
 
 export type GroupContext = 'separate' | 'shared'
 export type ChatFont = 'serif' | 'sans'
-export type AccentName = 'chai' | 'rose' | 'jade' | 'iris'
+export type AccentName = 'mono' | 'chai' | 'rose' | 'jade' | 'iris'
 
 export interface AppSettings {
   generation: GenerationParams
@@ -186,6 +186,7 @@ export interface AppSettings {
   chatFont: ChatFont
   accent: AccentName
   ambience: boolean
+  appearanceVersion?: number
 }
 
 export interface VectorMatch {

@@ -26,7 +26,7 @@ export function CharacterAvatar({ avatar, name, className }: CharacterAvatarProp
         'relative flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full font-display text-white',
         className
       )}
-      style={{ background: `linear-gradient(150deg, oklch(0.55 0.1 ${hue}), oklch(0.34 0.08 ${(hue + 35) % 360}))` }}
+      style={{ background: `oklch(0.42 0.03 ${hue})` }}
     >
       {showImage ? (
         <img

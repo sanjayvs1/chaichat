@@ -95,6 +95,17 @@ export const createNewSession = async (
   return newSession;
 };
 
+/** A chat nobody has written in yet: at most each participant's opening line. */
+export function isUntouched(messages: ChatMessage[], participantIds: string[]): boolean {
+  if (messages.some((m) => m.role !== "assistant")) return false;
+  const speakers = new Set<string>();
+  for (const m of messages) {
+    if (!m.characterId || !participantIds.includes(m.characterId) || speakers.has(m.characterId)) return false;
+    speakers.add(m.characterId);
+  }
+  return true;
+}
+
 export const clearChatHandler = async (params: SessionHandlerParams, participantsToCarry?: string[]) => {
   const {
     sessions,
@@ -111,6 +122,28 @@ export const clearChatHandler = async (params: SessionHandlerParams, participant
     participantsToCarry ??
     (previousSession ? getSessionParticipantIds(previousSession) : []);
   
+  // Reuse an untouched chat with the same cast instead of piling up empty ones
+  const sameCast = (session: ChatSession) => {
+    const ids = getSessionParticipantIds(session);
+    return ids.length === carriedParticipants.length && ids.every((id) => carriedParticipants.includes(id));
+  };
+  if (previousSession && sameCast(previousSession) && isUntouched(params.messages, carriedParticipants)) {
+    setError(null);
+    return;
+  }
+  for (const candidate of sessions) {
+    if (candidate.id === currentSessionId || !sameCast(candidate)) continue;
+    if (!isUntouched(candidate.messages, carriedParticipants)) continue;
+    // The in-memory copy can lag behind, so confirm with the database before switching
+    const fresh = await dbService.getSession(candidate.id).catch(() => null);
+    if (!fresh || !isUntouched(fresh.messages, carriedParticipants)) continue;
+    setSessions((prev) => prev.map((s) => (s.id === fresh.id ? fresh : s)));
+    setCurrentSessionId(fresh.id);
+    setMessages(fresh.messages);
+    setError(null);
+    return;
+  }
+
   const newSession = await createNewSession(params, carriedParticipants);
   setSessions((prev) => [newSession, ...prev]);
   setCurrentSessionId(newSession.id);

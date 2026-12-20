@@ -10,6 +10,9 @@ export const SAMPLER_PRESETS: Array<{ name: string; hint: string; params: Partia
   { name: 'Creative', hint: 'Surprising, less repetitive', params: { temperature: 1.05, topP: 0.95, frequencyPenalty: 0.2, presencePenalty: 0.2 } },
 ]
 
+// Bumped when the default look changes, so older saved appearance settings get reset once
+export const APPEARANCE_VERSION = 2
+
 export const DEFAULT_SETTINGS: AppSettings = {
   generation: {
     temperature: 0.8,
@@ -36,9 +39,10 @@ export const DEFAULT_SETTINGS: AppSettings = {
   },
   groupContext: 'separate',
   personaId: null,
-  chatFont: 'serif',
-  accent: 'chai',
-  ambience: true,
+  chatFont: 'sans',
+  accent: 'mono',
+  ambience: false,
+  appearanceVersion: APPEARANCE_VERSION,
 }
 
 // Saved settings may predate newer fields
@@ -52,6 +56,14 @@ export function parseSettings(raw: string | null): AppSettings {
       generation: { ...DEFAULT_SETTINGS.generation, ...saved.generation },
       summary: { ...DEFAULT_SETTINGS.summary, ...saved.summary },
       vectors: { ...DEFAULT_SETTINGS.vectors, ...saved.vectors },
+      ...(saved.appearanceVersion === APPEARANCE_VERSION
+        ? {}
+        : {
+            chatFont: DEFAULT_SETTINGS.chatFont,
+            accent: DEFAULT_SETTINGS.accent,
+            ambience: DEFAULT_SETTINGS.ambience,
+            appearanceVersion: APPEARANCE_VERSION,
+          }),
     }
   } catch {
     return DEFAULT_SETTINGS

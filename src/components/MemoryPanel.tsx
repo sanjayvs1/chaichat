@@ -79,7 +79,7 @@ export function MemoryPanel({
   return (
     <div className="flex h-full w-80 flex-col border-l bg-sidebar">
       <div className="flex h-14 flex-shrink-0 items-center justify-between border-b px-4">
-        <h2 className="font-display text-lg font-medium">Memory</h2>
+        <h2 className="text-base font-semibold">Memory</h2>
         <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Close memory panel" onClick={onClose}>
           <X className="h-4 w-4" />
         </Button>

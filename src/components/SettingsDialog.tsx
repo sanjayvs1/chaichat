@@ -25,7 +25,8 @@ const SECTIONS: Array<{ id: SettingsSection; label: string; icon: React.Componen
   { id: 'data', label: 'Your data', icon: Database },
 ]
 
-const ACCENTS: Array<{ id: AccentName; label: string; hue: number }> = [
+const ACCENTS: Array<{ id: AccentName; label: string; hue: number | null }> = [
+  { id: 'mono', label: 'Monochrome', hue: null },
   { id: 'chai', label: 'Chai', hue: 68 },
   { id: 'rose', label: 'Rose', hue: 12 },
   { id: 'jade', label: 'Jade', hue: 165 },
@@ -56,7 +57,7 @@ interface SettingsDialogProps {
 function Heading({ title, hint }: { title: string; hint?: string }) {
   return (
     <div>
-      <h2 className="font-display text-2xl font-medium tracking-tight">{title}</h2>
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       {hint && <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>}
     </div>
   )
@@ -429,7 +430,7 @@ export function SettingsDialog({
         <DialogDescription className="sr-only">Personas, generation, memory, appearance and connections.</DialogDescription>
         <div className="grid h-full min-h-0 grid-cols-[12rem_minmax(0,1fr)]">
           <nav className="space-y-0.5 border-r bg-sidebar p-3" aria-label="Settings sections">
-            <div className="px-3 pt-1 pb-3 font-display text-xl">Settings</div>
+            <div className="px-3 pt-1 pb-3 text-lg font-semibold">Settings</div>
             {SECTIONS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -493,7 +494,7 @@ export function SettingsDialog({
                   <Choice<ChatFont>
                     label="Message font"
                     value={settings.chatFont}
-                    options={[{ id: 'serif', label: 'Book' }, { id: 'sans', label: 'Clean' }]}
+                    options={[{ id: 'sans', label: 'Clean' }, { id: 'serif', label: 'Book' }]}
                     onChange={(chatFont) => onSettingsChange((p) => ({ ...p, chatFont }))}
                   />
                 </div>
@@ -509,7 +510,7 @@ export function SettingsDialog({
                         aria-pressed={settings.accent === accent.id}
                         onClick={() => onSettingsChange((p) => ({ ...p, accent: accent.id }))}
                         className={cn('h-7 w-7 rounded-full ring-offset-2 ring-offset-popover transition-transform hover:scale-110', settings.accent === accent.id && 'ring-2 ring-foreground')}
-                        style={{ background: `oklch(0.72 0.13 ${accent.hue})` }}
+                        style={{ background: accent.hue === null ? 'var(--foreground)' : `oklch(0.72 0.13 ${accent.hue})` }}
                       />
                     ))}
                   </div>

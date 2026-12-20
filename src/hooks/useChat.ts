@@ -67,6 +67,7 @@ import {
 export function useChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const newChatInFlightRef = useRef(false);
   const [models, setModels] = useState<AIModel[]>([]);
   const [selectedModel, setSelectedModel] = useState<string>("");
   const [selectedProvider, setSelectedProvider] = useState<AIProvider>('');
@@ -813,28 +814,35 @@ export function useChat() {
 
   // Session handlers
   const clearChat = useCallback(async (participantsToCarry?: string[]) => {
-    setLastPrompt(null);
-    setReplyAll(false);
-    await clearChatHandler({
-      sessions,
-      setSessions,
-      setCurrentSessionId,
-      setMessages,
-      setError,
-      selectedCharacter,
-      persona,
-      selectedProvider,
-      selectedModel,
-      currentSessionId,
-      messages,
-      characters,
-      isSwitchingSessionRef,
-      sessionSignatureCache
-    }, participantsToCarry);
-    // Focus the first carried-over participant, if any
-    const previousSession = sessions.find((s) => s.id === currentSessionId);
-    const carried = participantsToCarry ?? (previousSession ? getSessionParticipantIds(previousSession) : []);
-    setActiveTargetId(carried[0] ?? null);
+    // Rapid clicks would otherwise each create a chat before state catches up
+    if (newChatInFlightRef.current) return;
+    newChatInFlightRef.current = true;
+    try {
+      setLastPrompt(null);
+      setReplyAll(false);
+      await clearChatHandler({
+        sessions,
+        setSessions,
+        setCurrentSessionId,
+        setMessages,
+        setError,
+        selectedCharacter,
+        persona,
+        selectedProvider,
+        selectedModel,
+        currentSessionId,
+        messages,
+        characters,
+        isSwitchingSessionRef,
+        sessionSignatureCache
+      }, participantsToCarry);
+      // Focus the first carried-over participant, if any
+      const previousSession = sessions.find((s) => s.id === currentSessionId);
+      const carried = participantsToCarry ?? (previousSession ? getSessionParticipantIds(previousSession) : []);
+      setActiveTargetId(carried[0] ?? null);
+    } finally {
+      newChatInFlightRef.current = false;
+    }
   }, [selectedCharacter, persona, selectedProvider, selectedModel, sessions, currentSessionId, messages, characters]);
 
   // A fresh chat with just this character

@@ -331,7 +331,7 @@ function Index() {
         <aside className="flex h-screen w-72 flex-shrink-0 flex-col border-r bg-sidebar" aria-label="Chats">
           <div className="flex h-14 flex-shrink-0 items-center gap-2.5 px-4">
             <Coffee className="h-5 w-5 text-primary" aria-hidden="true" />
-            <span className="font-display text-xl font-medium tracking-tight">ChaiChat</span>
+            <span className="text-lg font-semibold tracking-tight">ChaiChat</span>
             <Button
               variant="ghost"
               size="icon"
@@ -434,7 +434,7 @@ function Index() {
                   ))}
                 </div>
               )}
-              <h1 className="min-w-0 truncate font-display text-lg font-medium">
+              <h1 className="min-w-0 truncate text-base font-semibold">
                 {participants.length > 0 ? participants.map((p) => p.name).join(', ') : currentSession?.title ?? 'Chat'}
               </h1>
             </div>
@@ -616,8 +616,8 @@ function Index() {
         )}
 
         {isDraggingCard && (
-          <div className="pointer-events-none absolute inset-3 z-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-primary bg-background/80 backdrop-blur-sm">
-            <p className="font-display text-2xl">Drop a character card</p>
+          <div className="pointer-events-none absolute inset-3 z-40 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-background/80 backdrop-blur-sm">
+            <p className="text-xl font-semibold">Drop a character card</p>
           </div>
         )}
 
@@ -717,7 +717,7 @@ function EmptyChat({
     return (
       <div className="flex h-full items-center justify-center p-8">
         <div className="rise max-w-sm text-center">
-          <h2 className="font-display text-3xl font-medium tracking-tight">
+          <h2 className="text-2xl font-semibold tracking-tight">
             {connectionName ? `${connectionName} is offline` : 'Connect a model'}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -737,10 +737,10 @@ function EmptyChat({
         <div className="rise max-w-md text-center">
           <div className="flex justify-center -space-x-4">
             {participants.slice(0, 4).map((c) => (
-              <CharacterAvatar key={c.id} avatar={c.avatar} name={c.name} className="h-32 w-24 rounded-2xl text-4xl shadow-lg ring-4 ring-background" />
+              <CharacterAvatar key={c.id} avatar={c.avatar} name={c.name} className="h-32 w-24 rounded-lg border text-4xl ring-4 ring-background" />
             ))}
           </div>
-          <h2 className="mt-5 font-display text-3xl font-medium tracking-tight">{activeTarget?.name ?? participants[0].name}</h2>
+          <h2 className="mt-5 text-2xl font-semibold tracking-tight">{activeTarget?.name ?? participants[0].name}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{activeTarget?.tagline || 'Say something to begin.'}</p>
         </div>
       </div>
@@ -750,18 +750,18 @@ function EmptyChat({
   return (
     <div className="flex h-full items-center justify-center p-8">
       <div className="rise w-full max-w-2xl">
-        <h2 className="text-center font-display text-4xl font-medium tracking-tight">Who's it going to be?</h2>
+        <h2 className="text-center text-2xl font-semibold tracking-tight">Who's it going to be?</h2>
         <p className="mt-2 text-center text-sm text-muted-foreground">Pick someone to talk to, or just start typing.</p>
         <div className="mt-6 grid grid-cols-4 gap-3">
           {characters.slice(0, 4).map((character) => (
             <button
               key={character.id}
               onClick={() => onPick(character)}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="group relative aspect-[3/4] overflow-hidden rounded-lg border transition-colors hover:border-foreground/30"
             >
               <CharacterAvatar avatar={character.avatar} name={character.name} className="h-full w-full rounded-none text-5xl" />
               <span className="portrait-fade absolute inset-0" />
-              <span className="absolute inset-x-0 bottom-0 p-2.5 text-left font-display text-base leading-tight text-white">{character.name}</span>
+              <span className="absolute inset-x-0 bottom-0 p-2.5 text-left text-sm font-semibold leading-tight text-white">{character.name}</span>
             </button>
           ))}
         </div>
