@@ -1,17 +1,59 @@
 name: Release builds
 
+# A release is cut automatically whenever the "version" in package.json changes
+# on main to a version that has no v<version> tag yet. Pushing a v* tag by hand
+# (e.g. via `npm version patch && git push --follow-tags`) also works.
 on:
-  workflow_dispatch: {}
   push:
-    tags:
-      - 'v*'
+    branches: [main]
+    paths: [package.json]
+    tags: ['v*']
+  workflow_dispatch: {}
 
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  check:
+    name: Decide whether to release
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.decide.outputs.should_release }}
+      tag: ${{ steps.decide.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare package.json version with existing tags
+        id: decide
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            # Triggered by a pushed tag: always release, but make sure it matches package.json
+            if [[ "$GITHUB_REF_NAME" != "$TAG" ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+              exit 1
+            fi
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          elif git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "Tag $TAG already exists; nothing to release."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New version $VERSION detected; releasing $TAG."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Build (${{ matrix.os }})
+    needs: check
+    if: needs.check.outputs.should_release == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -19,14 +61,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       CI: true
-      # Disable code signing by default so unsigned builds are produced
+      # Unsigned builds: no code signing or notarization
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      # Avoid notarization attempts on macOS
-      APPLE_ID: ''
-      APPLE_APP_SPECIFIC_PASSWORD: ''
-      # Prevent Windows code signing unless configured
-      WIN_CSC_LINK: ''
-      WIN_CSC_KEY_PASSWORD: ''
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,14 +84,15 @@ jobs:
         with:
           name: build-${{ runner.os }}
           path: |
-            release/**/*.AppImage
-            release/**/*.dmg
-            release/**/*.exe
+            release/*.AppImage
+            release/*.deb
+            release/*.dmg
+            release/*.exe
           if-no-files-found: error
 
   release:
     name: Create GitHub Release
-    needs: build
+    needs: [check, build]
     runs-on: ubuntu-latest
     steps:
       - name: Download all build artifacts
@@ -64,21 +101,17 @@ jobs:
           path: artifacts
 
       - name: Show artifact files
-        run: |
-          echo "Collected artifacts:" && find artifacts -type f -maxdepth 3 | sort
+        run: find artifacts -type f | sort
 
-      - name: Create Release and upload assets
+      - name: Create release (and tag) and upload assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          draft: false
-          prerelease: false
+          tag_name: ${{ needs.check.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ChaiChat ${{ needs.check.outputs.tag }}
+          generate_release_notes: true
           files: |
             artifacts/**/*.AppImage
+            artifacts/**/*.deb
             artifacts/**/*.dmg
             artifacts/**/*.exe
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-
